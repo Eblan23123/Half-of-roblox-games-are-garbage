@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YTFlorikHorrors | Честный Roblox Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cr: #8b0000;
+  --cr2: #c0392b;
+  --cr3: #e74c3c;
+  --cr4: #4a0000;
+  --cr5: #1e0000;
+  --gold: #c9a84c;
+  --gold2: #f0c060;
+  --green: #27ae60;
+  --green2: #2ecc71;
+  --text: #f0e6e6;
+  --dim: #9a7070;
+  --bg: #080000;
+  --bg2: #0f0000;
+  --panel: rgba(60,0,0,0.4);
+  --border: rgba(120,0,0,0.55);
+  --bdr2: rgba(180,0,0,0.4);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Rajdhani',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  cursor:default;
+}
+
+/* BG layers */
+.bg-fx{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 90% 50% at 15% 5%, rgba(100,0,0,0.15) 0%,transparent 55%),
+    radial-gradient(ellipse 60% 70% at 85% 95%, rgba(60,0,0,0.18) 0%,transparent 55%),
+    radial-gradient(ellipse 50% 50% at 50% 50%, rgba(30,0,0,0.08) 0%,transparent 60%);
+}
+.bg-grid{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:
+    linear-gradient(rgba(100,0,0,0.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(100,0,0,0.035) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+.bg-scanline{
+  position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.04) 3px,rgba(0,0,0,0.04) 4px);
+}
+/* Corner decorations */
+.cdeco{position:fixed;width:70px;height:70px;pointer-events:none;z-index:5;opacity:.2;}
+.cdeco.tl{top:14px;left:14px;border-top:2px solid var(--cr3);border-left:2px solid var(--cr3);}
+.cdeco.tr{top:14px;right:14px;border-top:2px solid var(--cr3);border-right:2px solid var(--cr3);}
+.cdeco.bl{bottom:14px;left:14px;border-bottom:2px solid var(--cr3);border-left:2px solid var(--cr3);}
+.cdeco.br{bottom:14px;right:14px;border-bottom:2px solid var(--cr3);border-right:2px solid var(--cr3);}
+
+/* HEADER */
+header{
+  position:relative;z-index:10;
+  padding:36px 24px 0;
+  display:flex;flex-direction:column;align-items:center;
+}
+.logo-wrap{display:flex;align-items:center;gap:14px;animation:fdw .8s ease both;}
+.logo-icon{
+  width:58px;height:58px;
+  background:linear-gradient(135deg,var(--cr2),var(--cr4));
+  border:2px solid var(--cr3);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:28px;
+  box-shadow:0 0 24px rgba(231,76,60,.45),inset 0 0 12px rgba(0,0,0,.5);
+  animation:glowpulse 3s ease-in-out infinite;
+}
+@keyframes glowpulse{
+  0%,100%{box-shadow:0 0 24px rgba(231,76,60,.4),inset 0 0 12px rgba(0,0,0,.5);}
+  50%{box-shadow:0 0 48px rgba(231,76,60,.75),0 0 80px rgba(139,0,0,.3),inset 0 0 12px rgba(0,0,0,.5);}
+}
+.logo-text{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:52px;letter-spacing:5px;line-height:1;
+  background:linear-gradient(to right,var(--cr3),var(--gold2),var(--cr3));
+  background-size:200%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  animation:shimmer 4s linear infinite;
+}
+@keyframes shimmer{0%{background-position:0%}100%{background-position:200%}}
+.tagline{
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;letter-spacing:7px;
+  color:var(--cr3);text-transform:uppercase;opacity:.65;
+  margin-top:4px;
+  animation:fdw 1s ease .2s both;
+}
+
+/* NAV */
+nav{
+  position:relative;z-index:10;
+  display:flex;gap:6px;
+  margin:28px auto 0;
+  background:rgba(15,0,0,.85);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:6px;
+  backdrop-filter:blur(10px);
+  box-shadow:0 4px 32px rgba(0,0,0,.6),inset 0 1px 0 rgba(120,0,0,.3);
+  animation:fdw 1s ease .4s both;
+}
+nav button{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:17px;letter-spacing:3px;
+  padding:10px 28px;
+  border:1px solid transparent;
+  border-radius:5px;
+  background:transparent;
+  color:var(--dim);
+  cursor:pointer;
+  transition:all .3s ease;
+  position:relative;overflow:hidden;
+  white-space:nowrap;
+}
+nav button:hover{color:var(--text);border-color:var(--cr2);}
+nav button.active{
+  color:var(--gold2);
+  border-color:var(--cr3);
+  background:linear-gradient(135deg,rgba(120,0,0,.5),rgba(40,0,0,.85));
+  box-shadow:0 0 14px rgba(231,76,60,.3),inset 0 0 8px rgba(0,0,0,.4);
+}
+
+/* DIVIDER */
+.divider{
+  position:relative;z-index:10;
+  width:75%;max-width:680px;
+  margin:22px auto 0;
+  height:1px;
+  background:linear-gradient(to right,transparent,var(--cr2),var(--gold),var(--cr2),transparent);
+  animation:fdi 1.2s ease .6s both;
+}
+
+/* MAIN */
+main{
+  position:relative;z-index:10;
+  max-width:960px;
+  margin:36px auto 80px;
+  padding:0 20px;
+}
+.page{display:none !important;}
+.page.active{display:block !important;animation:fdi .5s ease;}
+
+@keyframes fdi{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fdw{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+
+/* ── SECTION TITLE ── */
+.stitle{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:28px;letter-spacing:4px;
+  color:var(--gold2);
+  margin:40px 0 16px;
+  display:flex;align-items:center;gap:12px;
+}
+.stitle::after{content:'';flex:1;height:1px;background:linear-gradient(to right,var(--cr2),transparent);}
+
+/* ── HERO CARD ── */
+.hero-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:48px 48px 40px;
+  text-align:center;
+  backdrop-filter:blur(8px);
+  position:relative;overflow:hidden;
+  margin-bottom:24px;
+  box-shadow:0 8px 48px rgba(0,0,0,.7);
+}
+.hero-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,transparent,var(--cr3),var(--gold2),var(--cr3),transparent);
+}
+.hero-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:1px;
+  background:linear-gradient(to right,transparent,var(--cr2),transparent);
+}
+.hero-card h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:58px;letter-spacing:6px;
+  background:linear-gradient(to bottom,var(--gold2),var(--cr3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:10px;
+}
+.hero-card .sub{
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;letter-spacing:5px;
+  color:var(--cr3);text-transform:uppercase;
+  margin-bottom:24px;opacity:.7;
+}
+.hero-card p{font-size:16px;line-height:1.85;color:var(--text);max-width:640px;margin:0 auto 0;}
+
+/* ── INFO GRID ── */
+.info-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+.info-card{
+  background:rgba(35,0,0,.55);
+  border:1px solid var(--border);
+  border-radius:10px;padding:22px;
+  transition:all .3s;
+}
+.info-card:hover{border-color:var(--cr3);transform:translateY(-3px);box-shadow:0 8px 28px rgba(120,0,0,.3);}
+.info-card .ii{font-size:26px;margin-bottom:8px;}
+.info-card h3{font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:2px;color:var(--gold2);margin-bottom:6px;}
+.info-card p{font-size:13px;color:var(--dim);line-height:1.65;}
+
+/* ── IMPORTANT PAGE ── */
+.warn-banner{
+  background:linear-gradient(135deg,rgba(120,0,0,.45),rgba(20,0,0,.85));
+  border:1px solid var(--cr2);
+  border-radius:10px;padding:18px 24px;
+  margin-bottom:24px;
+  display:flex;align-items:center;gap:14px;
+  box-shadow:0 0 24px rgba(120,0,0,.25);
+}
+.warn-banner .wi{font-size:30px;}
+.warn-banner h2{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:3px;color:var(--cr3);margin-bottom:3px;}
+.warn-banner p{font-size:13px;color:var(--dim);}
+
+/* ── ADVICE BOX ── */
+.advice-box{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-left:3px solid var(--cr3);
+  border-radius:0 10px 10px 0;
+  padding:22px 26px;margin-bottom:16px;
+  backdrop-filter:blur(4px);
+  font-size:15px;line-height:1.8;
+  transition:border-color .3s;
+}
+.advice-box:hover{border-left-color:var(--gold2);}
+.advice-box strong{color:var(--gold2);}
+.advice-box .red{color:#ff6060;}
+.advice-box .green{color:#5dff99;}
+
+/* ── TAGS ── */
+.tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;}
+.tag{
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;letter-spacing:1px;
+  padding:4px 12px;border-radius:4px;border:1px solid;
+}
+.tag.bad{background:rgba(100,0,0,.35);border-color:var(--cr2);color:#ff8080;}
+.tag.ok{background:rgba(180,120,0,.2);border-color:#c0902a;color:#f0c060;}
+.tag.good{background:rgba(0,80,40,.3);border-color:#27ae60;color:#5dff99;}
+
+/* ── SHAME GRID ── */
+.shame-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+.shame-card{
+  background:rgba(50,0,0,.5);
+  border:1px solid rgba(139,0,0,.5);
+  border-radius:8px;padding:16px;
+  position:relative;overflow:hidden;
+}
+.shame-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,var(--cr2),#ff4444);
+}
+.shame-card .sc-type{
+  font-family:'Share Tech Mono',monospace;font-size:10px;
+  letter-spacing:3px;color:#ff6060;margin-bottom:6px;text-transform:uppercase;
+}
+.shame-card h4{font-family:'Bebas Neue',sans-serif;font-size:18px;letter-spacing:2px;color:var(--text);margin-bottom:6px;}
+.shame-card p{font-size:12px;color:var(--dim);line-height:1.6;}
+.shame-card .verdict{
+  margin-top:10px;
+  font-family:'Share Tech Mono',monospace;font-size:10px;
+  color:#ff4444;letter-spacing:2px;
+  padding:4px 10px;background:rgba(100,0,0,.3);
+  border:1px solid rgba(139,0,0,.5);border-radius:4px;
+  display:inline-block;
+}
+
+/* ── GAME CARDS ── */
+.games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;}
+.game-card{
+  background:rgba(25,0,0,.65);
+  border:1px solid var(--border);
+  border-radius:12px;padding:22px;
+  transition:all .3s;
+  position:relative;overflow:hidden;
+}
+.game-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;transition:opacity .3s;}
+.game-card.shooter::before{background:linear-gradient(to right,var(--cr3),#ff5555);}
+.game-card.pvp::before{background:linear-gradient(to right,var(--gold),var(--gold2));}
+.game-card.survival::before{background:linear-gradient(to right,#f39c12,#e67e22);}
+.game-card.horror::before{background:linear-gradient(to right,#9b59b6,#6c3483);}
+.game-card.stealth::before{background:linear-gradient(to right,#16a085,#1abc9c);}
+.game-card:hover{border-color:var(--cr3);transform:translateY(-4px);box-shadow:0 14px 36px rgba(120,0,0,.4);}
+.game-card .gc-type{
+  font-family:'Share Tech Mono',monospace;font-size:10px;
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;
+}
+.game-card.shooter .gc-type{color:var(--cr3);}
+.game-card.pvp .gc-type{color:var(--gold2);}
+.game-card.survival .gc-type{color:#f39c12;}
+.game-card.horror .gc-type{color:#9b59b6;}
+.game-card.stealth .gc-type{color:#1abc9c;}
+.game-card h3{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:var(--text);margin-bottom:8px;}
+.game-card .gdesc{font-size:13px;color:var(--dim);line-height:1.65;margin-bottom:12px;}
+.game-card .pros-cons{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px;}
+.game-card .pros-cons div{font-size:11px;line-height:1.7;}
+.game-card .pros-cons .pros-title{color:#5dff99;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;margin-bottom:2px;}
+.game-card .pros-cons .cons-title{color:#ff8080;font-family:'Share Tech Mono',monospace;font-size:10px;letter-spacing:2px;margin-bottom:2px;}
+.game-card .pros-cons .item::before{content:'• ';opacity:.6;}
+.game-card .pros .item{color:#a0ffbe;}
+.game-card .cons .item{color:#ffa0a0;}
+.rating{display:flex;align-items:center;gap:8px;margin-top:4px;}
+.stars{font-size:13px;}
+.rating-text{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--dim);}
+/* Star colors */
+.s5{color:#f0c060;}
+.s4{color:#e0a030;}
+.s3{color:#c08020;}
+.s2{color:#906010;}
+.donate-badge{
+  position:absolute;top:12px;right:12px;
+  font-family:'Share Tech Mono',monospace;font-size:9px;
+  letter-spacing:1px;padding:3px 8px;border-radius:3px;
+}
+.donate-badge.p2w{background:rgba(100,0,0,.5);border:1px solid #c0392b;color:#ff8080;}
+.donate-badge.free{background:rgba(0,60,30,.4);border:1px solid #27ae60;color:#5dff99;}
+.donate-badge.optional{background:rgba(60,40,0,.5);border:1px solid #f39c12;color:#f0c060;}
+
+/* ── TIPS SECTION ── */
+.tips-list{display:flex;flex-direction:column;gap:10px;}
+.tip-item{
+  background:rgba(30,0,0,.55);
+  border:1px solid var(--border);
+  border-radius:8px;padding:18px 22px;
+  display:flex;gap:14px;align-items:flex-start;
+  transition:border-color .3s;
+}
+.tip-item:hover{border-color:var(--cr3);}
+.tip-num{
+  font-family:'Bebas Neue',sans-serif;font-size:32px;
+  color:var(--cr3);opacity:.6;line-height:1;min-width:28px;
+}
+.tip-content h4{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;color:var(--gold2);margin-bottom:4px;}
+.tip-content p{font-size:13px;color:var(--dim);line-height:1.65;}
+
+/* ── RATINGS & COMMENTS ── */
+.comment-section{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;padding:32px;
+  backdrop-filter:blur(6px);
+  position:relative;overflow:hidden;
+}
+.comment-section::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,transparent,var(--cr3),var(--gold2),var(--cr3),transparent);
+}
+.rate-widget{
+  display:flex;flex-direction:column;align-items:center;
+  padding:24px;
+  background:rgba(30,0,0,.5);
+  border:1px solid var(--border);
+  border-radius:10px;margin-bottom:24px;
+}
+.rate-widget h3{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;color:var(--gold2);margin-bottom:14px;}
+.star-picker{display:flex;gap:8px;margin-bottom:12px;}
+.star-picker span{
+  font-size:36px;cursor:pointer;
+  transition:transform .2s,filter .2s;
+  filter:grayscale(1) opacity(.4);
+}
+.star-picker span:hover,
+.star-picker span.hover,
+.star-picker span.selected{filter:grayscale(0) opacity(1);transform:scale(1.2);}
+.rate-label{font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--dim);letter-spacing:2px;min-height:20px;}
+.rating-bar-wrap{width:100%;max-width:340px;margin-top:14px;}
+.rbar-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+.rbar-label{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--dim);min-width:14px;text-align:right;}
+.rbar-bg{flex:1;height:6px;background:rgba(60,0,0,.5);border-radius:3px;overflow:hidden;}
+.rbar-fill{height:100%;border-radius:3px;background:linear-gradient(to right,var(--cr2),var(--gold));transition:width .6s ease;}
+.rbar-count{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--dim);min-width:20px;}
+.overall-score{
+  font-family:'Bebas Neue',sans-serif;font-size:56px;letter-spacing:2px;
+  color:var(--gold2);margin-top:8px;line-height:1;
+}
+.overall-sub{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--dim);letter-spacing:3px;margin-top:2px;}
+
+/* Comment form */
+.comment-form{margin-bottom:24px;}
+.cf-row{display:flex;gap:10px;margin-bottom:10px;}
+.cf-input{
+  flex:1;
+  background:rgba(20,0,0,.7);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:12px 16px;
+  font-family:'Rajdhani',sans-serif;font-size:15px;
+  color:var(--text);
+  outline:none;transition:border-color .3s;
+}
+.cf-input:focus{border-color:var(--cr3);box-shadow:0 0 0 2px rgba(231,76,60,.15);}
+.cf-input::placeholder{color:var(--dim);opacity:.6;}
+textarea.cf-input{resize:vertical;min-height:80px;}
+.cf-submit{
+  font-family:'Bebas Neue',sans-serif;font-size:17px;letter-spacing:3px;
+  padding:12px 28px;
+  background:linear-gradient(135deg,var(--cr),var(--cr4));
+  border:1px solid var(--cr2);
+  border-radius:6px;
+  color:var(--text);
+  cursor:pointer;
+  transition:all .3s;
+  white-space:nowrap;
+}
+.cf-submit:hover{background:linear-gradient(135deg,var(--cr2),var(--cr));box-shadow:0 0 16px rgba(192,57,43,.4);transform:translateY(-1px);}
+.cf-submit:active{transform:translateY(0);}
+
+/* Comments list */
+.comments-list{display:flex;flex-direction:column;gap:12px;}
+.comment-item{
+  background:rgba(25,0,0,.6);
+  border:1px solid var(--border);
+  border-radius:8px;padding:16px 18px;
+  transition:border-color .3s;
+  animation:fdi .4s ease;
+}
+.comment-item:hover{border-color:var(--bdr2);}
+.ci-header{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+.ci-avatar{
+  width:34px;height:34px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:16px;
+  border:1px solid var(--border);
+  flex-shrink:0;
+}
+.ci-name{font-family:'Bebas Neue',sans-serif;font-size:16px;letter-spacing:2px;color:var(--text);}
+.ci-time{font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--dim);letter-spacing:1px;margin-left:auto;}
+.ci-stars{font-size:12px;}
+.ci-body{font-size:14px;color:#d0b8b8;line-height:1.7;}
+.ci-likes{
+  display:flex;align-items:center;gap:6px;
+  margin-top:10px;
+}
+.like-btn{
+  background:rgba(40,0,0,.5);border:1px solid var(--border);
+  border-radius:4px;padding:4px 10px;
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  color:var(--dim);cursor:pointer;transition:all .2s;
+  display:flex;align-items:center;gap:4px;
+}
+.like-btn:hover{border-color:var(--cr2);color:var(--text);}
+.like-btn.liked{border-color:var(--cr3);color:var(--cr3);}
+.no-comments{
+  text-align:center;padding:32px;
+  font-family:'Share Tech Mono',monospace;font-size:12px;
+  color:var(--dim);letter-spacing:2px;
+  border:1px dashed var(--border);border-radius:8px;
+}
+
+/* ── AUTHOR PAGE ── */
+.author-card{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:14px;padding:52px 44px;
+  text-align:center;
+  backdrop-filter:blur(8px);
+  position:relative;overflow:hidden;
+  box-shadow:0 8px 48px rgba(0,0,0,.7);
+}
+.author-card::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(120,0,0,.18),transparent 60%);
+  pointer-events:none;
+}
+.author-card::after{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(to right,transparent,var(--cr3),var(--gold2),var(--cr3),transparent);
+}
+.author-avatar{
+  width:108px;height:108px;border-radius:50%;
+  background:linear-gradient(135deg,var(--cr2),var(--cr4));
+  border:3px solid var(--cr3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:48px;
+  margin:0 auto 22px;
+  box-shadow:0 0 36px rgba(231,76,60,.45);
+  animation:glowpulse 3s ease-in-out infinite;
+  position:relative;z-index:1;
+}
+.author-name{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:44px;letter-spacing:5px;
+  background:linear-gradient(to right,var(--cr3),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-bottom:8px;position:relative;z-index:1;
+}
+.author-role{
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  letter-spacing:5px;color:var(--cr3);text-transform:uppercase;
+  opacity:.7;margin-bottom:20px;position:relative;z-index:1;
+}
+.author-bio{
+  font-size:15px;color:var(--dim);line-height:1.85;
+  max-width:540px;margin:0 auto 28px;position:relative;z-index:1;
+}
+.tg-link{
+  display:inline-flex;align-items:center;gap:10px;
+  background:linear-gradient(135deg,rgba(0,120,200,.2),rgba(0,70,140,.35));
+  border:1px solid rgba(0,136,204,.5);
+  border-radius:8px;padding:14px 34px;
+  font-family:'Bebas Neue',sans-serif;font-size:19px;letter-spacing:3px;
+  color:#5bc8f5;text-decoration:none;
+  transition:all .3s;position:relative;z-index:1;
+}
+.tg-link:hover{
+  background:linear-gradient(135deg,rgba(0,136,204,.35),rgba(0,80,160,.5));
+  border-color:#5bc8f5;
+  box-shadow:0 0 22px rgba(0,136,204,.35);
+  transform:translateY(-2px);
+}
+.author-stats{
+  display:flex;justify-content:center;gap:36px;
+  margin-top:36px;padding-top:32px;
+  border-top:1px solid var(--border);
+  position:relative;z-index:1;
+  flex-wrap:wrap;
+}
+.stat .sn{font-family:'Bebas Neue',sans-serif;font-size:38px;letter-spacing:2px;color:var(--gold2);line-height:1;}
+.stat .sl{font-family:'Share Tech Mono',monospace;font-size:9px;letter-spacing:3px;color:var(--dim);text-transform:uppercase;margin-top:3px;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--cr);border-radius:3px;}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:24px;right:24px;z-index:999;
+  background:linear-gradient(135deg,rgba(139,0,0,.9),rgba(40,0,0,.95));
+  border:1px solid var(--cr3);
+  border-radius:8px;padding:14px 20px;
+  font-family:'Share Tech Mono',monospace;font-size:12px;
+  color:var(--text);letter-spacing:1px;
+  transform:translateY(80px);opacity:0;
+  transition:all .4s ease;
+  pointer-events:none;
+}
+.toast.show{transform:translateY(0);opacity:1;}
+
+@media(max-width:640px){
+  .info-grid,.pros-cons{grid-template-columns:1fr;}
+  .hero-card{padding:28px 18px;}
+  .hero-card h1{font-size:38px;}
+  .author-card{padding:32px 18px;}
+  .author-stats{gap:20px;}
+  nav{flex-wrap:wrap;justify-content:center;}
+  .comment-section{padding:20px 16px;}
+  .cf-row{flex-direction:column;}
+  .logo-text{font-size:38px;}
+  .author-stats{gap:16px;}
+}
+
+/* ── LANGUAGE SELECTOR ── */
+#langOverlay{
+  position:fixed;inset:0;z-index:9999;
+  background:rgba(4,0,0,0.97);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  gap:0;
+  animation:fdi .5s ease;
+}
+#langOverlay .lo-logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:44px;letter-spacing:6px;
+  background:linear-gradient(to right,var(--cr3),var(--gold2),var(--cr3));
+  background-size:200%;
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  animation:shimmer 4s linear infinite;
+  margin-bottom:6px;
+}
+#langOverlay .lo-sub{
+  font-family:'Share Tech Mono',monospace;
+  font-size:10px;letter-spacing:6px;color:var(--dim);
+  margin-bottom:48px;
+}
+#langOverlay .lo-prompt{
+  font-family:'Share Tech Mono',monospace;
+  font-size:13px;letter-spacing:3px;color:var(--dim);
+  margin-bottom:22px;text-align:center;
+}
+.lang-btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;}
+.lang-btn{
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  background:rgba(30,0,0,.7);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:22px 40px;
+  cursor:pointer;
+  transition:all .3s;
+  min-width:150px;
+}
+.lang-btn:hover{
+  border-color:var(--cr3);
+  background:rgba(80,0,0,.5);
+  transform:translateY(-4px);
+  box-shadow:0 12px 32px rgba(139,0,0,.4);
+}
+.lang-btn .lf{font-size:40px;}
+.lang-btn .ln{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:22px;letter-spacing:3px;color:var(--text);
+}
+.lang-btn .ls{
+  font-family:'Share Tech Mono',monospace;
+  font-size:10px;letter-spacing:2px;color:var(--dim);
+}
+.lo-divider{
+  width:200px;height:1px;
+  background:linear-gradient(to right,transparent,var(--cr2),transparent);
+  margin:32px 0;
+}
+/* lang switch btn in header */
+#langSwitchBtn{
+  position:fixed;top:14px;right:14px;z-index:200;
+  font-family:'Share Tech Mono',monospace;font-size:11px;
+  letter-spacing:2px;
+  background:rgba(20,0,0,.8);
+  border:1px solid var(--border);
+  border-radius:5px;padding:6px 14px;
+  color:var(--dim);cursor:pointer;
+  transition:all .3s;
+}
+#langSwitchBtn:hover{border-color:var(--cr3);color:var(--text);}
+</style>
+</head>
+<body>
+<div class="bg-fx"></div>
+<div class="bg-grid"></div>
+<div class="bg-scanline"></div>
+<div class="cdeco tl"></div><div class="cdeco tr"></div>
+<div class="cdeco bl"></div><div class="cdeco br"></div>
+<div class="toast" id="toast"></div>
+
+<!-- LANGUAGE SELECT OVERLAY -->
+<div id="langOverlay">
+  <div class="lo-logo">YTFlorikHorrors</div>
+  <div class="lo-sub">// ROBLOX GUIDE //</div>
+  <div class="lo-prompt">Выбери язык / Choose language</div>
+  <div class="lang-btns">
+    <div class="lang-btn" onclick="setLang('ru')">
+      <span class="lf">🇷🇺</span>
+      <span class="ln">Русский</span>
+      <span class="ls">RUSSIAN</span>
+    </div>
+    <div class="lang-btn" onclick="setLang('en')">
+      <span class="lf">🇬🇧</span>
+      <span class="ln">English</span>
+      <span class="ls">ENGLISH</span>
+    </div>
+  </div>
+  <div class="lo-divider"></div>
+  <div style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--dim);letter-spacing:2px;text-align:center;">
+    Можно сменить в любой момент / Can be changed anytime
+  </div>
+</div>
+<button id="langSwitchBtn" onclick="reopenLang()">🌐 RU / EN</button>
+
+<header>
+  <div class="logo-wrap">
+    <div class="logo-icon">🎮</div>
+    <div class="logo-text">YTFlorikHorrors</div>
+  </div>
+  <div class="tagline">// Честный Roblox Guide — без рекламы, без лжи //</div>
+</header>
+
+<nav>
+  <button class="active" onclick="showPage('home',this)"><span>Страница</span></button>
+  <button onclick="showPage('important',this)"><span>Важное</span></button>
+  <button onclick="showPage('author',this)"><span>Автор</span></button>
+</nav>
+<div class="divider"></div>
+
+<main>
+
+<!-- ══════════════ СТРАНИЦА ══════════════ -->
+<div id="home" class="page active">
+  <div class="hero-card">
+    <h1>ROBLOX GUIDE</h1>
+    <div class="sub">// Честные советы от реального игрока //</div>
+    <p>Добро пожаловать. Этот сайт создан с одной целью — <strong style="color:var(--gold2)">сэкономить твоё время</strong>. Roblox огромен, и большинство плейсов созданы не для твоего удовольствия, а чтобы выбить из тебя деньги. Здесь ты найдёшь честные обзоры, список того что стоит и не стоит твоего внимания — без рекламы и спонсоров.</p>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="ii">🎯</div>
+      <h3>Зачем этот сайт?</h3>
+      <p>Сотни плейсов каждый месяц — и 90% из них мусор. Этот сайт помогает ориентироваться: что играть, что игнорировать и почему.</p>
+    </div>
+    <div class="info-card">
+      <div class="ii">🔥</div>
+      <h3>Кто это делает?</h3>
+      <p><strong style="color:var(--gold2)">YTFlorikHorrors</strong> — игрок который устал видеть как люди тратят время и деньги на кликеры и симуляторы. Только личный опыт, никакого буллшита.</p>
+    </div>
+    <div class="info-card">
+      <div class="ii">⚔️</div>
+      <h3>Что здесь найдёшь?</h3>
+      <p>Обзоры шутеров, PvP-игр, хоррора и выживания. Честный список игр которые стоят потраченного времени — и чёрный список которого лучше избегать.</p>
+    </div>
+    <div class="info-card">
+      <div class="ii">💬</div>
+      <h3>Твоё мнение важно</h3>
+      <p>В конце страницы <strong style="color:var(--cr3)">«Важное»</strong> можно оставить оценку и комментарий. Делись опытом — поможешь другим игрокам.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ ВАЖНОЕ ══════════════ -->
+<div id="important" class="page">
+
+  <div class="warn-banner">
+    <div class="wi">☠️</div>
+    <div>
+      <h2 data-i18n="warnTitle">Честно и без цензуры</h2>
+      <p data-i18n="warnP">Здесь нет рекламы, нет спонсоров — только реальный опыт и прямые слова</p>
+    </div>
+  </div>
+
+  <!-- СТЕНА ПОЗОРА -->
+  <div class="stitle" data-i18n="shameTitle">💀 Стена позора — не трать время</div>
+
+  <div class="advice-box">
+    <p>Будем честны: <span class="red">большинство популярных плейсов Roblox — это ловушки</span>. Они появляются в топах, завлекают крутыми превью, а внутри — бесконечный гринд или кнопка «купи робуксы». Разработчики специально делают прогресс невыносимо медленным без доната. <span class="green">Это не игры — это казино для детей.</span> Список ниже составлен честно — и если ты обожаешь одну из этих игр, это окей, но знай во что ты играешь.</p>
+  </div>
+
+  <div class="shame-grid">
+    <div class="shame-card">
+      <div class="sc-type">🐾 Pet симулятор</div>
+      <h4>Pet Simulator X/99</h4>
+      <p>Буквально азартные игры для детей. «Яйца» с рандомными питомцами — это лутбоксы. Прогресс намеренно сломан без доната. Игра эксплуатирует детскую психологию.</p>
+      <span class="verdict">// GAMBLING MECHANICS //</span>
+    </div>
+    <div class="shame-card">
+      <div class="sc-type">🍎 Farming</div>
+      <h4>Blox Fruits</h4>
+      <p>Был неплох, но превратился в p2w болото. Топ-фрукты за реальные деньги дают огромное преимущество. Без доната ты просто пушечное мясо для покупателей.</p>
+      <span class="verdict">// PAY TO WIN //</span>
+    </div>
+    <div class="shame-card">
+      <div class="sc-type">🖱️ Кликер</div>
+      <h4>Все «Simulator» игры</h4>
+      <p>Mining Sim, Lifting Sim, Toilet Simulator — 99% одно и то же. Кликай, собирай число, купи апгрейд, повтори. Никакого скилла, только трата времени или денег.</p>
+      <span class="verdict">// ZERO SKILL REQUIRED //</span>
+    </div>
+    <div class="shame-card">
+      <div class="sc-type">🏭 Тайкун</div>
+      <h4>Все Tycoon игры</h4>
+      <p>Стоишь на кнопке, ждёшь деньги, строишь базу. И всё. Gamepass за 500 робуксов даёт x10 скорость. Без него ты AFK машина.</p>
+      <span class="verdict">// AFK WASTE OF TIME //</span>
+    </div>
+    <div class="shame-card">
+      <div class="sc-type">🐣 Adoption</div>
+      <h4>Adopt Me</h4>
+      <p>Питомцы с рандомными шансами, трейды которые эксплуатируют детей не знающих реальную «ценность». Социальная манипуляция в чистом виде.</p>
+      <span class="verdict">// EXPLOIT MECHANIC //</span>
+    </div>
+    <div class="shame-card">
+      <div class="sc-type">⚡ Аниме</div>
+      <h4>Anime Fighting Sim X</h4>
+      <p>Гриндь 10 часов чтобы получить одну способность. Или купи gamepass. Замаскированный кликер в аниме-обёртке. Реального боя почти нет.</p>
+      <span class="verdict">// GRIND OR PAY //</span>
+    </div>
+
+    <div class="shame-card">
+      <div class="sc-type">💰 Бизнес-симул.</div>
+      <h4>Work at a Pizza Place</h4>
+      <p>Работай виртуально чтобы купить виртуальную мебель. Геймплей не менялся с 2008 года. Зачем играть в «работу» если ты и так живёшь? Ответа нет.</p>
+      <span class="verdict">// WHY EXIST //</span>
+    </div>
+
+    <div class="shame-card">
+      <div class="sc-type">🧱 Royale High</div>
+      <h4>Royale High</h4>
+      <p>Dress-up игра замаскированная под RP. Все предметы либо сезонные и недоступны, либо стоят кучу робуксов. Экономика специально создана чтобы ты тратил деньги.</p>
+      <span class="verdict">// FASHION TAX //</span>
+    </div>
+
+    <div class="shame-card">
+      <div class="sc-type">🏃 Obby</div>
+      <h4>Все «Escape» Obby</h4>
+      <p>«Escape the school», «Escape the dentist» — один шаблон, 10 000 копий. Без скилла, без истории, без смысла. Просто прыжки по платформам ради значка.</p>
+      <span class="verdict">// COPY PASTE SLOP //</span>
+    </div>
+
+    <div class="shame-card">
+      <div class="sc-type">🚗 Гонки</div>
+      <h4>Vehicle Simulator</h4>
+      <p>Машины за реальные деньги дают в разы лучшие характеристики. Без доната ты на «запорожце» среди Ferrari. Гонки? Нет — витрина магазина.</p>
+      <span class="verdict">// PAY FOR SPEED //</span>
+    </div>
+
+    <div class="shame-card">
+      <div class="sc-type">🥊 Файтинг</div>
+      <h4>Shindo Life</h4>
+      <p>Крутая идея, убитая жадностью. Лучшие стили спинятся через платный спин — буквально лутбоксы. Потратишь часы или деньги просто чтобы получить хорошую способность.</p>
+      <span class="verdict">// LOOTBOX DISGUISED //</span>
+    </div>
+
+    <div class="shame-card">
+      <div class="sc-type">🌊 Волны</div>
+      <h4>Tower Defense Simulator</h4>
+      <p>Начинался неплохо. Сейчас лучшие башни и скины — за робуксы или гринд месяцами. Без доната ты аутсайдер в каждом лобби.</p>
+      <span class="verdict">// PAY TO COMPETE //</span>
+    </div>
+
+    <div class="shame-card">
+      <div class="sc-type">🍀 Рандом</div>
+      <h4>Sol's RNG / AUT RNG</div>
+      <p>Нажми кнопку — получи рандомный предмет. Повтори 10 000 раз. Это не геймплей — это Skinner Box. Твой мозг буквально натренирован на «ещё один спин».</p>
+      <span class="verdict">// DOPAMINE TRAP //</span>
+    </div>
+
+    <div class="shame-card">
+      <div class="sc-type">🏠 RP</div>
+      <h4>Brookhaven</h4>
+      <p>RP без механик. Стоишь в доме, делаешь вид что живёшь. Каждый второй «дом мечты» — за гейм-пасс. Самое популярное = не значит хорошее.</p>
+      <span class="verdict">// EMPTY CONTENT //</span>
+    </div>
+
+    <div class="shame-card">
+      <div class="sc-type">🐾 Ещё питомцы</div>
+      <h4>Bubble Gum Simulator</h4>
+      <p>Надувай шарик, лети вверх, открывай яйца с питомцами за робуксы. Рандомные шансы скрыты мелким шрифтом. Разработано чтобы дети не замечали сколько тратят.</p>
+      <span class="verdict">// PREDATORY DESIGN //</span>
+    </div>
+
+    <div class="shame-card">
+      <div class="sc-type">💎 P2W RPG</div>
+      <h4>Arcane Odyssey</h4>
+      <p>Хорошая основа полностью убита игровым магазином. Платные boost-ы дают реальное преимущество в PvP. Без доната ты аутсайдер в эндгейме.</p>
+      <span class="verdict">// BROKEN ENDGAME //</span>
+    </div>
+
+    <div class="shame-card">
+      <div class="sc-type">🧸 Ивенты</div>
+      <h4>Seasonal Event Garbage</h4>
+      <p>Игры созданные специально к Хэллоуину / Рождеству / Пасхе с одной целью — продать ивентовые предметы. Закрываются через 2 недели. Геймплей — ноль.</p>
+      <span class="verdict">// FOMO EXPLOITATION //</span>
+    </div>
+
+  </div>
+
+  <!-- ХОРОШИЕ ИГРЫ -->
+  <div class="stitle" data-i18n="goodTitle">🏆 Реально стоит играть</div>
+
+  <div class="advice-box">
+    <p>Ниже — игры где <span class="green">скилл важнее кошелька</span>. Они бывают разными по качеству, но объединяет их одно: ты можешь быть лучшим без единого потраченного рубля. Именно это делает игру игрой, а не магазином с геймплейной обёрткой.</p>
+  </div>
+
+  <div class="games-grid">
+
+    <div class="game-card pvp">
+      <span class="donate-badge free">✓ FREE TO WIN</span>
+      <div class="gc-type">⚔️ PvP файтинг</div>
+      <h3>THE STRONGEST BATTLEGROUNDS</h3>
+      <p class="gdesc">Лучший файтинг на Roblox. Аниме-способности, быстрые бои, огромный скилл-кепинг. Про-игроки буквально не достижимы без сотен часов практики.</p>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ ПЛЮСЫ</div><div class="item">Чистый скилл</div><div class="item">Много героев</div><div class="item">Активное сообщество</div></div>
+        <div class="cons"><div class="cons-title">✗ МИНУСЫ</div><div class="item">Токсичные игроки</div><div class="item">Крутая кривая обучения</div></div>
+      </div>
+      <div class="rating"><span class="stars s5">★★★★★</span><span class="rating-text">// 5.0 — Топ выбор</span></div>
+    </div>
+
+    <div class="game-card shooter">
+      <span class="donate-badge free">✓ FREE TO WIN</span>
+      <div class="gc-type">🔫 Реалистичный шутер</div>
+      <h3>PHANTOM FORCES</h3>
+      <p class="gdesc">Лучший шутер на платформе. Реальная баллистика, огромный арсенал, тактические карты. Если хочешь прокачать aim — начинай здесь.</p>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ ПЛЮСЫ</div><div class="item">Лучший gunplay</div><div class="item">Много режимов</div><div class="item">Долгая история</div></div>
+        <div class="cons"><div class="cons-title">✗ МИНУСЫ</div><div class="item">Старый движок</div><div class="item">Иногда читеры</div></div>
+      </div>
+      <div class="rating"><span class="stars s5">★★★★★</span><span class="rating-text">// 4.9 — Обязателен</span></div>
+    </div>
+
+    <div class="game-card shooter">
+      <span class="donate-badge free">✓ FREE TO WIN</span>
+      <div class="gc-type">🔫 Аркадный шутер</div>
+      <h3>ARSENAL</h3>
+      <p class="gdesc">Gun Game на Roblox. Каждый убийство = новое оружие. Идеально для тренировки aim и рефлексов. Быстрые матчи, никакого доната влияющего на исход.</p>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ ПЛЮСЫ</div><div class="item">Быстрые матчи</div><div class="item">Тренирует aim</div><div class="item">Честный баланс</div></div>
+        <div class="cons"><div class="cons-title">✗ МИНУСЫ</div><div class="item">Может надоесть</div><div class="item">Иногда лагает</div></div>
+      </div>
+      <div class="rating"><span class="stars s4">★★★★☆</span><span class="rating-text">// 4.2 — Отличный</span></div>
+    </div>
+
+    <div class="game-card pvp">
+      <span class="donate-badge optional">~ КОСМЕТИКА</span>
+      <div class="gc-type">⚔️ Street PvP</div>
+      <h3>DA HOOD</h3>
+      <p class="gdesc">Уличный RP с реальным PvP. Можно воевать, грабить, строить репутацию. Один из немногих где доnat чисто косметический и не влияет на силу.</p>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ ПЛЮСЫ</div><div class="item">Открытый мир</div><div class="item">Честный PvP</div><div class="item">Большое комьюнити</div></div>
+        <div class="cons"><div class="cons-title">✗ МИНУСЫ</div><div class="item">Очень токсично</div><div class="item">Высокий порог</div></div>
+      </div>
+      <div class="rating"><span class="stars s4">★★★★☆</span><span class="rating-text">// 4.0 — Для смелых</span></div>
+    </div>
+
+    <div class="game-card horror">
+      <span class="donate-badge free">✓ FREE TO WIN</span>
+      <div class="gc-type">👻 Хоррор пазл</div>
+      <h3>DOORS</h3>
+      <p class="gdesc">Один из лучших хоррор-опытов на Roblox. Уникальные монстры у каждой двери, атмосфера нагнетается с каждым шагом. Жуткий и захватывающий.</p>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ ПЛЮСЫ</div><div class="item">Отличная атмосфера</div><div class="item">Уникальный дизайн</div><div class="item">Кооп</div></div>
+        <div class="cons"><div class="cons-title">✗ МИНУСЫ</div><div class="item">Быстро надоедает</div><div class="item">Рандом влияет</div></div>
+      </div>
+      <div class="rating"><span class="stars s4">★★★★☆</span><span class="rating-text">// 4.3 — Хоррор топ</span></div>
+    </div>
+
+    <div class="game-card horror">
+      <span class="donate-badge free">✓ FREE TO WIN</span>
+      <div class="gc-type">👻 Хоррор выживание</div>
+      <h3>APEIROPHOBIA</h3>
+      <p class="gdesc">Backrooms-хоррор. Длинный, атмосферный, местами по-настоящему пугающий. Огромный контент, постоянные обновления. Один из лучших в жанре.</p>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ ПЛЮСЫ</div><div class="item">Реально страшно</div><div class="item">Много уровней</div><div class="item">Оригинальность</div></div>
+        <div class="cons"><div class="cons-title">✗ МИНУСЫ</div><div class="item">Некоторые уровни скучны</div><div class="item">Оптимизация</div></div>
+      </div>
+      <div class="rating"><span class="stars s4">★★★★☆</span><span class="rating-text">// 4.4 — Обязателен для хоррора</span></div>
+    </div>
+
+    <div class="game-card stealth">
+      <span class="donate-badge optional">~ КОСМЕТИКА</span>
+      <div class="gc-type">🕵️ Стелс / Ограбление</div>
+      <h3>ENTRY POINT</h3>
+      <p class="gdesc">Лучшая стелс-игра на Roblox. Ограбления с планированием, разные пути прохождения, командная работа. Геймплей как в Payday но в Roblox — и это комплимент.</p>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ ПЛЮСЫ</div><div class="item">Глубокий геймплей</div><div class="item">Много стратегий</div><div class="item">Без p2w</div></div>
+        <div class="cons"><div class="cons-title">✗ МИНУСЫ</div><div class="item">Редкие обновления</div><div class="item">Нужны друзья</div></div>
+      </div>
+      <div class="rating"><span class="stars s5">★★★★★</span><span class="rating-text">// 4.8 — Скрытый шедевр</span></div>
+    </div>
+
+    <div class="game-card survival">
+      <span class="donate-badge free">✓ FREE TO WIN</span>
+      <div class="gc-type">🔬 Тактическое выживание</div>
+      <h3>COLD WAR (CW)</h3>
+      <p class="gdesc">Командное тактическое выживание. Требует координации, реальной стратегии и общения с командой. Редкий случай когда Roblox-игра требует мозги.</p>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ ПЛЮСЫ</div><div class="item">Тактическая глубина</div><div class="item">Командный геймплей</div><div class="item">Честный баланс</div></div>
+        <div class="cons"><div class="cons-title">✗ МИНУСЫ</div><div class="item">Нужна команда</div><div class="item">Порог входа высок</div></div>
+      </div>
+      <div class="rating"><span class="stars s4">★★★★☆</span><span class="rating-text">// 4.1 — С командой огонь</span></div>
+    </div>
+
+    <div class="game-card horror">
+      <span class="donate-badge free">✓ FREE TO WIN</span>
+      <div class="gc-type">👹 Асимметричный хоррор</div>
+      <h3>SURVIVE THE KILLER</h3>
+      <p class="gdesc">Играй за выжившего или маньяка. Классика жанра в Roblox. С друзьями — одно из лучших переживаний. Доnat чисто косметический.</p>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ ПЛЮСЫ</div><div class="item">Весело в компании</div><div class="item">Разные убийцы</div><div class="item">Честно</div></div>
+        <div class="cons"><div class="cons-title">✗ МИНУСЫ</div><div class="item">Одному скучновато</div><div class="item">Небольшая глубина</div></div>
+      </div>
+      <div class="rating"><span class="stars s4">★★★★☆</span><span class="rating-text">// 4.0 — С друзьями 10/10</span></div>
+    </div>
+
+    <div class="game-card pvp">
+      <span class="donate-badge free">✓ FREE TO WIN</span>
+      <div class="gc-type">⚔️ Скилл PvP</div>
+      <h3>BLADE BALL</h3>
+      <p class="gdesc">Отбивай шары мечом, уничтожай противников. Простая концепция с реальной глубиной — тайминг решает всё. Онлайн большой, каждый матч разный.</p>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ ПЛЮСЫ</div><div class="item">Легко начать</div><div class="item">Тайминг — скилл</div><div class="item">Быстрые матчи</div></div>
+        <div class="cons"><div class="cons-title">✗ МИНУСЫ</div><div class="item">Может надоесть</div><div class="item">Иногда p2w ощущение</div></div>
+      </div>
+      <div class="rating"><span class="stars s3">★★★☆☆</span><span class="rating-text">// 3.5 — Для фана</span></div>
+    </div>
+
+    <div class="game-card survival">
+      <span class="donate-badge free">✓ FREE TO WIN</span>
+      <div class="gc-type">🏝️ Выживание в открытом мире</div>
+      <h3>ISLAND ROYALE / STRUCID</h3>
+      <p class="gdesc">Лучший Battle Royale на Roblox. Высадка, крафт, финальный круг. Без доната дающего преимущество — побеждает тот кто лучше играет, а не тот кто больше заплатил.</p>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ ПЛЮСЫ</div><div class="item">Честный BR</div><div class="item">Скилл решает</div><div class="item">Большие матчи</div></div>
+        <div class="cons"><div class="cons-title">✗ МИНУСЫ</div><div class="item">Аудитория падает</div><div class="item">Баги</div></div>
+      </div>
+      <div class="rating"><span class="stars s4">★★★★☆</span><span class="rating-text">// 4.0 — BR без p2w</span></div>
+    </div>
+
+    <div class="game-card shooter">
+      <span class="donate-badge free">✓ FREE TO WIN</span>
+      <div class="gc-type">🔫 Tactical FPS</div>
+      <h3>CRIMINALITY</h3>
+      <p class="gdesc">Реалистичный тактический шутер. Стрельба с отдачей, укрытия, командные операции. Один из самых хардкорных шутеров на платформе — для тех кто хочет настоящего скилл-кепа.</p>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ ПЛЮСЫ</div><div class="item">Реальная тактика</div><div class="item">Хардкор геймплей</div><div class="item">Честный баланс</div></div>
+        <div class="cons"><div class="cons-title">✗ МИНУСЫ</div><div class="item">Сложно новичкам</div><div class="item">Маленький онлайн</div></div>
+      </div>
+      <div class="rating"><span class="stars s4">★★★★☆</span><span class="rating-text">// 4.3 — Хардкор топ</span></div>
+    </div>
+
+    <div class="game-card horror">
+      <span class="donate-badge free">✓ FREE TO WIN</span>
+      <div class="gc-type">🕳️ Хоррор / SCP</div>
+      <h3>SCP: ROLEPLAY</h3>
+      <p class="gdesc">Лучшая SCP-игра на Roblox. Огромная база, реальные роли (учёный, охранник, SCP), побеги и эксперименты. Для фанатов лора — обязательно.</p>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ ПЛЮСЫ</div><div class="item">Огромный лор</div><div class="item">Роли и геймплей</div><div class="item">Активные сервера</div></div>
+        <div class="cons"><div class="cons-title">✗ МИНУСЫ</div><div class="item">Нужно знать SCP</div><div class="item">Токсичные игроки</div></div>
+      </div>
+      <div class="rating"><span class="stars s4">★★★★☆</span><span class="rating-text">// 4.1 — Для SCP-фанатов</span></div>
+    </div>
+
+    <div class="game-card pvp">
+      <span class="donate-badge free">✓ FREE TO WIN</span>
+      <div class="gc-type">🥋 Боевые искусства</div>
+      <h3>COMBAT WARRIORS</h3>
+      <p class="gdesc">Быстрый мелее-PvP. Комбо, парирования, уворот — нужен реальный скилл. Тысячи игроков онлайн. Один из лучших вариантов если хочешь прокачать реакцию.</p>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ ПЛЮСЫ</div><div class="item">Огромный онлайн</div><div class="item">Глубокая боевая система</div><div class="item">Быстро учиться</div></div>
+        <div class="cons"><div class="cons-title">✗ МИНУСЫ</div><div class="item">Очень токсичное комьюнити</div><div class="item">Иногда читеры</div></div>
+      </div>
+      <div class="rating"><span class="stars s4">★★★★☆</span><span class="rating-text">// 4.2 — Мелее топ</span></div>
+    </div>
+
+    <div class="game-card stealth">
+      <span class="donate-badge free">✓ FREE TO WIN</span>
+      <div class="gc-type">🕵️ Детектив / Social</div>
+      <h3>MURDER MYSTERY 2</h3>
+      <p class="gdesc">Классика. Убийца, шериф, невинные. Простые правила, огромная глубина чтения людей. Умение блефовать и читать оппонента — вот что решает исход.</p>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ ПЛЮСЫ</div><div class="item">Читаешь людей</div><div class="item">Огромный онлайн</div><div class="item">Легко войти</div></div>
+        <div class="cons"><div class="cons-title">✗ МИНУСЫ</div><div class="item">Косметика за робуксы</div><div class="item">Иногда читеры</div></div>
+      </div>
+      <div class="rating"><span class="stars s4">★★★★☆</span><span class="rating-text">// 4.0 — Социальный топ</span></div>
+    </div>
+
+    <div class="game-card survival">
+      <span class="donate-badge optional">~ КОСМЕТИКА</span>
+      <div class="gc-type">☢️ Постапокалипсис</div>
+      <h3>APOCALYPSE RISING 2</h3>
+      <p class="gdesc">Лучший постап-шутер на Roblox. Открытый мир, реальное выживание, PvP и PvE. Ощущение угрозы с каждой стороны. Для тех кто хочет атмосферу DayZ на Roblox.</p>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ ПЛЮСЫ</div><div class="item">Открытый мир</div><div class="item">Реальное выживание</div><div class="item">Атмосфера</div></div>
+        <div class="cons"><div class="cons-title">✗ МИНУСЫ</div><div class="item">Требует терпения</div><div class="item">Онлайн упал</div></div>
+      </div>
+      <div class="rating"><span class="stars s4">★★★★☆</span><span class="rating-text">// 4.2 — DayZ атмосфера</span></div>
+    </div>
+
+    <div class="game-card horror">
+      <span class="donate-badge free">✓ FREE TO WIN</span>
+      <div class="gc-type">🎭 Хоррор RP</div>
+      <h3>PIGGY</h3>
+      <p class="gdesc">Один из самых популярных хорроров платформы. История с реальным сюжетом, загадки, побеги. Для тех кто хочет нарратив — здесь он есть и он неплохой.</p>
+      <div class="pros-cons">
+        <div class="pros"><div class="pros-title">✓ ПЛЮСЫ</div><div class="item">Реальный сюжет</div><div class="item">Много глав</div><div class="item">Кооп</div></div>
+        <div class="cons"><div class="cons-title">✗ МИНУСЫ</div><div class="item">Местами легко</div><div class="item">Новый контент редко</div></div>
+      </div>
+      <div class="rating"><span class="stars s3">★★★☆☆</span><span class="rating-text">// 3.8 — Для сюжетных игроков</span></div>
+    </div>
+
+  </div>
+  <div class="stitle" data-i18n="tipsTitle">💡 Как не попасть в ловушку</div>
+  <div class="tips-list">
+    <div class="tip-item">
+      <div class="tip-num">01</div>
+      <div class="tip-content">
+        <h4>Смотри на механику прогресса</h4>
+        <p>Если игра замедляет твой прогресс после нескольких часов и предлагает купить ускорение — это ловушка. Любая игра где «кнопка купить» влияет на силу персонажа в PvP — мусор.</p>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">02</div>
+      <div class="tip-content">
+        <h4>Gamepass = не всегда плохо</h4>
+        <p>Если gamepass даёт только внешний вид (скин, эффекты) — это нормально, разработчики тоже хотят есть. Плохо когда gamepass даёт реальное игровое преимущество в бою или прогрессе.</p>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">03</div>
+      <div class="tip-content">
+        <h4>Проверяй рейтинги честно</h4>
+        <p>Высокий рейтинг в Roblox ≠ качество. Часто боты и спам-лайки поднимают мусор в топ. Читай комментарии, смотри видео на ютубе прежде чем тратить время.</p>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">04</div>
+      <div class="tip-content">
+        <h4>Слово «Simulator» — красный флаг</h4>
+        <p>99% игр с «Simulator» в названии — это кликеры с донат-механиками. Не все, но почти все. Подходи с осторожностью и проверяй прежде чем вкладывать время.</p>
+      </div>
+    </div>
+    <div class="tip-item">
+      <div class="tip-num">05</div>
+      <div class="tip-content">
+        <h4>Играй с людьми</h4>
+        <p>Лучшие воспоминания в Roblox — с друзьями. Даже средняя игра становится крутой в хорошей компании. Зови друзей в Phantom Forces, CW или Survive the Killer — получишь в разы больше удовольствия.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── ОЦЕНКИ И КОММЕНТАРИИ ── -->
+  <div class="stitle" data-i18n="commTitle">💬 Твоё мнение</div>
+
+  <div class="comment-section">
+
+    <!-- Rating widget -->
+    <div class="rate-widget">
+      <h3>Оценить сайт</h3>
+      <div class="star-picker" id="starPicker">
+        <span data-v="1">⭐</span>
+        <span data-v="2">⭐</span>
+        <span data-v="3">⭐</span>
+        <span data-v="4">⭐</span>
+        <span data-v="5">⭐</span>
+      </div>
+      <div class="rate-label" id="rateLabel">Выбери оценку</div>
+
+      <div class="rating-bar-wrap" id="ratingBars"></div>
+      <div style="margin-top:14px;text-align:center;">
+        <div class="overall-score" id="overallScore">—</div>
+        <div class="overall-sub" id="overallSub">Оценок пока нет</div>
+      </div>
+    </div>
+
+    <!-- Comment form -->
+    <div class="comment-form">
+      <div class="cf-row">
+        <input id="cfName" class="cf-input" type="text" placeholder="Твой никнейм" maxlength="24">
+        <button class="cf-submit" onclick="submitComment()">ОТПРАВИТЬ</button>
+      </div>
+      <textarea id="cfText" class="cf-input" placeholder="Напиши своё мнение о сайте, советы по играм, или просто поздоровайся 👋" maxlength="500"></textarea>
+    </div>
+
+    <!-- Comments list -->
+    <div class="comments-list" id="commentsList"></div>
+  </div>
+
+</div>
+
+<!-- ══════════════ АВТОР ══════════════ -->
+<div id="author" class="page">
+  <div class="author-card">
+    <div class="author-avatar">😈</div>
+    <div class="author-name">YTFlorikHorrors</div>
+    <div class="author-role">// Создатель сайта • Roblox игрок //</div>
+    <p class="author-bio">
+      Привет! Я создал этот сайт потому что устал видеть как новые игроки тратят время на мусор.
+      Roblox — большая платформа с реально крутыми играми, но найти их сложно.
+      Здесь я собрал всё что узнал за время игры — без спонсоров, без рекламы, только честный опыт.
+      Если есть вопросы, советы или просто хочешь поговорить — пиши в Telegram!
+    </p>
+
+    <a class="tg-link" href="https://t.me/SiteAuthor" target="_blank">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#5bc8f5"><path d="M11.944 0A12 12 0 1 0 24 12 12.014 12.014 0 0 0 11.944 0zm4.97 7.667l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L6.91 14.204l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.13.834.801z"/></svg>
+      @SiteAuthor
+    </a>
+
+    <div class="author-stats">
+      <div class="stat"><div class="sn">10+</div><div class="sl">Обзоров игр</div></div>
+      <div class="stat"><div class="sn">∞</div><div class="sl">Часов в Roblox</div></div>
+      <div class="stat"><div class="sn">0₽</div><div class="sl">Рекламы</div></div>
+      <div class="stat"><div class="sn">100%</div><div class="sl">Честность</div></div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ─── LANGUAGE SYSTEM (must be first) ───
+const TRANSLATIONS = {
+  ru: {
+    nav: ['Страница','Важное','Автор'],
+    tagline: '// Честный Roblox Guide — без рекламы, без лжи //',
+    heroTitle: 'ROBLOX GUIDE',
+    heroSub: '// Честные советы от реального игрока //',
+    heroP: 'Добро пожаловать. Этот сайт создан с одной целью — <strong style="color:var(--gold2)">сэкономить твоё время</strong>. Roblox огромен, и большинство плейсов созданы не для твоего удовольствия, а чтобы выбить из тебя деньги. Здесь ты найдёшь честные обзоры, список того что стоит и не стоит твоего внимания — без рекламы и спонсоров.',
+    infoCards: [
+      {t:'Зачем этот сайт?',p:'Сотни плейсов каждый месяц — и 90% из них мусор. Этот сайт помогает ориентироваться: что играть, что игнорировать и почему.'},
+      {t:'Кто это делает?',p:'<strong style="color:var(--gold2)">YTFlorikHorrors</strong> — игрок который устал видеть как люди тратят время и деньги на кликеры и симуляторы. Только личный опыт, никакого буллшита.'},
+      {t:'Что здесь найдёшь?',p:'Обзоры шутеров, PvP-игр, хоррора и выживания. Честный список игр которые стоят потраченного времени — и чёрный список которого лучше избегать.'},
+      {t:'Твоё мнение важно',p:'В конце страницы <strong style="color:var(--cr3)">«Важное»</strong> можно оставить оценку и комментарий. Делись опытом — поможешь другим игрокам.'},
+    ],
+    warnTitle:'Честно и без цензуры',
+    warnP:'Здесь нет рекламы, нет спонсоров — только реальный опыт и прямые слова',
+    shameTitle:'💀 Стена позора — не трать время',
+    goodTitle:'🏆 Реально стоит играть',
+    tipsTitle:'💡 Как не попасть в ловушку',
+    commTitle:'💬 Твоё мнение',
+    rateWidget:'Оценить сайт',
+    cfNamePh:'Твой никнейм',
+    cfTextPh:'Напиши своё мнение о сайте, советы по играм, или просто поздоровайся 👋',
+    cfBtn:'ОТПРАВИТЬ',
+    noComments:'// КОММЕНТАРИЕВ ПОКА НЕТ — БУДЬ ПЕРВЫМ //',
+    authorRole:'// Создатель сайта • Roblox игрок //',
+    authorBio:'Привет! Я создал этот сайт потому что устал видеть как новые игроки тратят время на мусор. Roblox — большая платформа с реально крутыми играми, но найти их сложно. Здесь я собрал всё что узнал за время игры — без спонсоров, без рекламы, только честный опыт. Если есть вопросы, советы или просто хочешь поговорить — пиши в Telegram!',
+    tgBtn:'Написать в Telegram',
+    statLabels:['Обзоров игр','Часов в Roblox','Рекламы','Честность'],
+    toastLike:'🔥 Лайк поставлен!',toastUnlike:'Лайк убран',toastComment:'✓ Комментарий добавлен!',
+    toastRate:'✓ Оценка сохранена!',toastEmpty:'⚠ Напиши что-нибудь!',toastShort:'⚠ Слишком коротко',
+    rateLabelDef:'Выбери оценку',
+    rateLabels:['','Плохо 😒','Так себе 😑','Нормально 😐','Хорошо 👍','Отлично! 🔥'],
+    overallSub:'Оценок пока нет',overallSubN:'оценок',
+  },
+  en: {
+    nav: ['About','Important','Author'],
+    tagline: '// Honest Roblox Guide — no ads, no lies //',
+    heroTitle: 'ROBLOX GUIDE',
+    heroSub: '// Real talk from a real player //',
+    heroP: 'Welcome. This site has one goal — <strong style="color:var(--gold2)">save your time</strong>. Roblox is huge, and most places are built not for your enjoyment, but to drain your wallet. Here you\'ll find honest reviews, a list of what\'s worth your time and what isn\'t — no ads, no sponsors.',
+    infoCards: [
+      {t:'Why this site?',p:'Hundreds of places every month — and 90% is garbage. This site helps you navigate: what to play, what to skip, and why.'},
+      {t:'Who made this?',p:'<strong style="color:var(--gold2)">YTFlorikHorrors</strong> — a player tired of watching people waste time and money on clickers and simulators. Personal experience only, no BS.'},
+      {t:'What will you find?',p:'Reviews of shooters, PvP games, horror and survival. An honest list of games worth your time — and a blacklist you should avoid.'},
+      {t:'Your opinion matters',p:'At the bottom of the <strong style="color:var(--cr3)">«Important»</strong> page you can leave a rating and comment. Share your experience — help other players.'},
+    ],
+    warnTitle:'Straight talk, no filters',
+    warnP:'No ads, no sponsors — just real experience and direct words',
+    shameTitle:'💀 Wall of Shame — don\'t waste your time',
+    goodTitle:'🏆 Actually worth playing',
+    tipsTitle:'💡 How to avoid the traps',
+    commTitle:'💬 Your opinion',
+    rateWidget:'Rate this site',
+    cfNamePh:'Your nickname',
+    cfTextPh:'Write your opinion about the site, game tips, or just say hi 👋',
+    cfBtn:'SEND',
+    noComments:'// NO COMMENTS YET — BE THE FIRST //',
+    authorRole:'// Site Creator • Roblox Player //',
+    authorBio:'Hey! I built this site because I got tired of watching new players waste time on garbage. Roblox is a huge platform with genuinely great games, but finding them is hard. Here I\'ve gathered everything I\'ve learned — no sponsors, no ads, just honest experience. Questions, tips, or just want to chat? Write me on Telegram!',
+    tgBtn:'Message on Telegram',
+    statLabels:['Game reviews','Hours in Roblox','Ads','Honesty'],
+    toastLike:'🔥 Liked!',toastUnlike:'Like removed',toastComment:'✓ Comment added!',
+    toastRate:'✓ Rating saved!',toastEmpty:'⚠ Write something!',toastShort:'⚠ Too short',
+    rateLabelDef:'Pick a rating',
+    rateLabels:['','Bad 😒','Meh 😑','Okay 😐','Good 👍','Awesome! 🔥'],
+    overallSub:'No ratings yet',overallSubN:'ratings',
+  }
+};
+let currentLang = 'ru';
+
+// ─── PAGE NAV ───
+function showPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+    p.style.display = 'none';
+  });
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  const target = document.getElementById(id);
+  target.classList.add('active');
+  target.style.display = 'block';
+  btn.classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ─── TOAST ───
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ─── STORAGE HELPERS ───
+function getData(key, fallback) {
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; }
+  catch { return fallback; }
+}
+function setData(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+}
+
+// ─── RATINGS ───
+const RATE_LABELS = ['', 'Плохо 😒', 'Так себе 😑', 'Нормально 😐', 'Хорошо 👍', 'Отлично! 🔥'];
+let selectedStar = 0;
+
+const picker = document.getElementById('starPicker');
+const rateLabel = document.getElementById('rateLabel');
+
+picker.querySelectorAll('span').forEach(s => {
+  s.addEventListener('mouseenter', () => {
+    const v = +s.dataset.v;
+    picker.querySelectorAll('span').forEach((x, i) => x.classList.toggle('hover', i < v));
+    rateLabel.textContent = RATE_LABELS[v];
+  });
+  s.addEventListener('mouseleave', () => {
+    picker.querySelectorAll('span').forEach(x => x.classList.remove('hover'));
+    rateLabel.textContent = selectedStar ? RATE_LABELS[selectedStar] : 'Выбери оценку';
+  });
+  s.addEventListener('click', () => {
+    selectedStar = +s.dataset.v;
+    picker.querySelectorAll('span').forEach((x, i) => x.classList.toggle('selected', i < selectedStar));
+    rateLabel.textContent = RATE_LABELS[selectedStar];
+    saveRating(selectedStar);
+  });
+});
+
+function saveRating(v) {
+  const ratings = getData('ratings', []);
+  const myPrev = getData('myRating', 0);
+  if (myPrev) {
+    const idx = ratings.indexOf(myPrev);
+    if (idx > -1) ratings.splice(idx, 1);
+  }
+  ratings.push(v);
+  setData('ratings', ratings);
+  setData('myRating', v);
+  renderRatingBars(ratings);
+  showToast('✓ Оценка сохранена!');
+}
+
+function renderRatingBars(ratings) {
+  const bars = document.getElementById('ratingBars');
+  const score = document.getElementById('overallScore');
+  const sub = document.getElementById('overallSub');
+  if (!ratings.length) { bars.innerHTML=''; score.textContent='—'; sub.textContent='Оценок пока нет'; return; }
+  const avg = (ratings.reduce((a,b)=>a+b,0)/ratings.length).toFixed(1);
+  score.textContent = avg;
+  sub.textContent = `${ratings.length} оценок`;
+  const counts = [0,0,0,0,0];
+  ratings.forEach(r => counts[r-1]++);
+  const max = Math.max(...counts);
+  bars.innerHTML = [5,4,3,2,1].map(star => {
+    const cnt = counts[star-1];
+    const w = max ? Math.round(cnt/max*100) : 0;
+    return `<div class="rbar-row">
+      <div class="rbar-label">${star}★</div>
+      <div class="rbar-bg"><div class="rbar-fill" style="width:${w}%"></div></div>
+      <div class="rbar-count">${cnt}</div>
+    </div>`;
+  }).join('');
+}
+
+// ─── COMMENTS ───
+const AVATARS = ['😎','🔥','👾','😈','💀','⚔️','🎮','🤖','👻','🎯','🦊','🐺'];
+const AVATAR_COLORS = [
+  'linear-gradient(135deg,#8b0000,#4a0000)',
+  'linear-gradient(135deg,#c0392b,#7b241c)',
+  'linear-gradient(135deg,#922b21,#4a0000)',
+  'linear-gradient(135deg,#6c3483,#4a235a)',
+  'linear-gradient(135deg,#1a5276,#0e3460)',
+  'linear-gradient(135deg,#0e6655,#0b4a3f)',
+];
+
+function timeAgo(ts) {
+  const diff = Date.now() - ts;
+  const m = Math.floor(diff/60000);
+  if (m < 1) return 'только что';
+  if (m < 60) return `${m} мин назад`;
+  const h = Math.floor(m/60);
+  if (h < 24) return `${h} ч назад`;
+  const d = Math.floor(h/24);
+  return `${d} дн назад`;
+}
+
+function submitComment() {
+  const name = document.getElementById('cfName').value.trim() || 'Анонимный игрок';
+  const text = document.getElementById('cfText').value.trim();
+  if (!text) { showToast('⚠ Напиши что-нибудь!'); return; }
+  if (text.length < 3) { showToast('⚠ Слишком коротко'); return; }
+
+  const comments = getData('comments', []);
+  const ai = Math.floor(Math.random()*AVATARS.length);
+  const comment = {
+    id: Date.now(),
+    name: name.substring(0,24),
+    text: text.substring(0,500),
+    ts: Date.now(),
+    stars: selectedStar,
+    avatarEmoji: AVATARS[ai],
+    avatarColor: AVATAR_COLORS[Math.floor(Math.random()*AVATAR_COLORS.length)],
+    likes: 0,
+    likedBy: []
+  };
+  comments.unshift(comment);
+  setData('comments', comments.slice(0, 100));
+  document.getElementById('cfName').value = '';
+  document.getElementById('cfText').value = '';
+  renderComments();
+  showToast('✓ Комментарий добавлен!');
+}
+
+function likeComment(id) {
+  const liked = getData('liked', []);
+  const comments = getData('comments', []);
+  const c = comments.find(x => x.id === id);
+  if (!c) return;
+  if (liked.includes(id)) {
+    c.likes = Math.max(0, c.likes - 1);
+    setData('liked', liked.filter(x => x !== id));
+    showToast('Лайк убран');
+  } else {
+    c.likes++;
+    liked.push(id);
+    setData('liked', liked);
+    showToast('🔥 Лайк поставлен!');
+  }
+  setData('comments', comments);
+  renderComments();
+}
+
+function renderComments() {
+  const list = document.getElementById('commentsList');
+  const comments = getData('comments', []);
+  const liked = getData('liked', []);
+  if (!comments.length) {
+    list.innerHTML = '<div class="no-comments">// КОММЕНТАРИЕВ ПОКА НЕТ — БУДЬ ПЕРВЫМ //</div>';
+    return;
+  }
+  list.innerHTML = comments.map(c => {
+    const starsHtml = c.stars ? '⭐'.repeat(c.stars) : '';
+    const isLiked = liked.includes(c.id);
+    return `<div class="comment-item">
+      <div class="ci-header">
+        <div class="ci-avatar" style="background:${c.avatarColor}">${c.avatarEmoji}</div>
+        <span class="ci-name">${escHtml(c.name)}</span>
+        ${starsHtml ? `<span class="ci-stars">${starsHtml}</span>` : ''}
+        <span class="ci-time">${timeAgo(c.ts)}</span>
+      </div>
+      <div class="ci-body">${escHtml(c.text)}</div>
+      <div class="ci-likes">
+        <button class="like-btn ${isLiked?'liked':''}" onclick="likeComment(${c.id})">
+          ${isLiked ? '❤️' : '🤍'} ${c.likes}
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ─── INIT ───
+(function init() {
+  const ratings = getData('ratings', []);
+  renderRatingBars(ratings);
+  const myRating = getData('myRating', 0);
+  if (myRating) {
+    selectedStar = myRating;
+    picker.querySelectorAll('span').forEach((x, i) => x.classList.toggle('selected', i < myRating));
+    rateLabel.textContent = RATE_LABELS[myRating];
+  }
+  renderComments();
+
+  // Language init
+  const savedLang = localStorage.getItem('siteLang');
+  if (savedLang) { applyLang(savedLang); hideLangOverlay(); }
+  else { document.getElementById('langOverlay').style.display = 'flex'; }
+})();
+
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('siteLang', lang);
+  applyLang(lang);
+  hideLangOverlay();
+  showToast(lang === 'ru' ? '🇷🇺 Русский язык выбран' : '🇬🇧 English selected');
+}
+
+function reopenLang() {
+  const ol = document.getElementById('langOverlay');
+  ol.style.opacity = '1';
+  ol.style.transition = '';
+  ol.style.display = 'flex';
+}
+
+function hideLangOverlay() {
+  const ol = document.getElementById('langOverlay');
+  ol.style.opacity = '0';
+  ol.style.transition = 'opacity .4s ease';
+  setTimeout(() => { ol.style.display = 'none'; }, 400);
+}
+
+function applyLang(lang) {
+  const t = TRANSLATIONS[lang];
+  currentLang = lang;
+
+  // Update RATE_LABELS for current lang
+  RATE_LABELS.splice(0, RATE_LABELS.length, ...t.rateLabels);
+  if (selectedStar) rateLabel.textContent = t.rateLabels[selectedStar];
+  else rateLabel.textContent = t.rateLabelDef;
+
+  // Nav buttons
+  document.querySelectorAll('nav button span').forEach((s, i) => { s.textContent = t.nav[i]; });
+
+  // Tagline
+  const tl = document.querySelector('.tagline');
+  if (tl) tl.textContent = t.tagline;
+
+  // Hero
+  const hTitle = document.querySelector('.hero-card h1');
+  if (hTitle) hTitle.textContent = t.heroTitle;
+  const hSub = document.querySelector('.hero-card .sub');
+  if (hSub) hSub.textContent = t.heroSub;
+  const hP = document.querySelector('.hero-card p');
+  if (hP) hP.innerHTML = t.heroP;
+
+  // Info cards
+  document.querySelectorAll('.info-card').forEach((card, i) => {
+    if (t.infoCards[i]) {
+      card.querySelector('h3').textContent = t.infoCards[i].t;
+      card.querySelector('p').innerHTML = t.infoCards[i].p;
+    }
+  });
+
+  // Warn banner
+  const wb = document.querySelector('.warn-banner');
+  if (wb) {
+    wb.querySelector('h2').textContent = t.warnTitle;
+    wb.querySelector('p').textContent = t.warnP;
+  }
+
+  // All elements with data-i18n
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    if (t[key] !== undefined) el.textContent = t[key];
+  });
+
+  // Rate widget
+  const rw = document.querySelector('.rate-widget h3');
+  if (rw) rw.textContent = t.rateWidget;
+
+  // Comment form
+  const nameInput = document.getElementById('cfName');
+  if (nameInput) nameInput.placeholder = t.cfNamePh;
+  const textInput = document.getElementById('cfText');
+  if (textInput) textInput.placeholder = t.cfTextPh;
+  const submitBtn = document.querySelector('.cf-submit');
+  if (submitBtn) submitBtn.textContent = t.cfBtn;
+
+  // Author page
+  const aRole = document.querySelector('.author-role');
+  if (aRole) aRole.textContent = t.authorRole;
+  const aBio = document.querySelector('.author-bio');
+  if (aBio) aBio.textContent = t.authorBio;
+  const tgLink = document.querySelector('.tg-link');
+  if (tgLink) {
+    const svg = tgLink.querySelector('svg');
+    tgLink.innerHTML = '';
+    if (svg) tgLink.appendChild(svg);
+    tgLink.appendChild(document.createTextNode(' @SiteAuthor'));
+  }
+  document.querySelectorAll('.stat .sl').forEach((el, i) => {
+    if (t.statLabels[i]) el.textContent = t.statLabels[i];
+  });
+
+  // Re-render comments with new lang
+  renderComments();
+  // Re-render bars with new lang
+  const ratings = getData('ratings', []);
+  renderRatingBars(ratings);
+}
+
+// Override showToast / submitComment to be lang-aware
+const _origSubmit = window.submitComment;
+window.submitComment = function() {
+  const t = TRANSLATIONS[currentLang];
+  const name = document.getElementById('cfName').value.trim() || (currentLang==='ru'?'Анонимный игрок':'Anonymous player');
+  const text = document.getElementById('cfText').value.trim();
+  if (!text) { showToast(t.toastEmpty); return; }
+  if (text.length < 3) { showToast(t.toastShort); return; }
+  const comments = getData('comments', []);
+  const ai = Math.floor(Math.random()*AVATARS.length);
+  const comment = {
+    id: Date.now(), name: name.substring(0,24), text: text.substring(0,500),
+    ts: Date.now(), stars: selectedStar,
+    avatarEmoji: AVATARS[ai],
+    avatarColor: AVATAR_COLORS[Math.floor(Math.random()*AVATAR_COLORS.length)],
+    likes: 0, likedBy: []
+  };
+  comments.unshift(comment);
+  setData('comments', comments.slice(0,100));
+  document.getElementById('cfName').value = '';
+  document.getElementById('cfText').value = '';
+  renderComments();
+  showToast(t.toastComment);
+};
+</script>
+</body>
+</html>
